@@ -1,0 +1,3 @@
+export const API_URL = 'http://localhost:3001/api';
+
+// MSW intercepts the request. An absolute URL matters because Node's fetch in Jest can't handle relative URLs like /api/....
