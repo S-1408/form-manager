@@ -1,23 +1,25 @@
-import { ThemeProvider, type PaletteMode } from "@mui/material/styles";
-import { useMemo, useState } from "react";
-import { getTheme } from "./theme";
-import CssBaseline from "@mui/material/CssBaseline";
+import { ThemeProvider } from '@mui/material/styles'
+import CssBaseline from '@mui/material/CssBaseline'
+import { useMemo, type ReactNode } from 'react'
+import { getTheme } from './theme'
+import { useAppSelector } from '../store/hooks'
 
 type AppThemeProps = {
-  children: React.ReactNode;
-};
-export const AppThemeProvider = ({ children }: AppThemeProps) => {
-    // TEMPORARY: local state. Later replace with useSelector(state => state.ui.themeMode)
+  children: ReactNode
+}
 
-    const [mode] = useState<PaletteMode>("dark");
-    //useMemo stops the theme being rebuilt on every render. If it were rebuilt each time, every MUI component would re-render.
-  const theme = useMemo(() => getTheme(mode), [mode]);
+export const AppThemeProvider = ({ children }: AppThemeProps) => {
+  // Re-renders only when themeMode changes (selector), not on other ui state changes
+  const mode = useAppSelector((state) => state.ui.themeMode)
+
+  // useMemo keeps the same theme reference between renders, so MUI components don't all re-render
+  const theme = useMemo(() => getTheme(mode), [mode])
+
   return (
     <ThemeProvider theme={theme}>
-      {" "}
-      {/* CssBaseline gives you a consistent CSS reset, and the body background follows the theme mode. */}
+      {/* CSS reset; also applies palette.background.default to <body> */}
       <CssBaseline />
       {children}
     </ThemeProvider>
-  );
-};
+  )
+}
