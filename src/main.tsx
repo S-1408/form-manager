@@ -6,6 +6,8 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
 import { AppThemeProvider } from './theme/AppThemeProvider.tsx'
+import { Provider } from 'react-redux'
+import { store } from './store/index.ts'
 
 // In development, start the MSW service worker so API calls hit the mock handlers.
 // The dynamic import keeps MSW out of the production bundle.
@@ -24,9 +26,11 @@ async function enableMocking() {
 enableMocking().then(() => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
+      <Provider store={store}>
       <AppThemeProvider>
       <App />
       </AppThemeProvider>
+      </Provider>
     </StrictMode>,
   )
 })
